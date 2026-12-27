@@ -1,23 +1,15 @@
 import { useState } from "react";
 
-function EmailForm() {
-
-    // 1. Initial value
-    const [email, setEmail] = useState("");
-
+function EmailForm() { // component
+    const [email, setEmail] = useState("");//hook
     return (
         <div>
-            {/* 2. User enters email */}
             <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-            />
-
-            {/* 3. Display updated email */}
+                type="email"value={email}
+                onChange={(e) => setEmail(e.target.value)} />
+            <button onClick={() => alert(email)}>click me</button>
             <h3>{email}</h3>
         </div>
     );
 }
-
 export default EmailForm;

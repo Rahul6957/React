@@ -1,10 +1,7 @@
 function StudentCardOne(props){
     return(
         <div>
-            <h2>One</h2>
-             <p>{props.Name}</p>
-            <p>{props.Email}</p>
-            <p>{props.Course}</p>
+           bu
           
             <button>View Profile</button>
         </div>
