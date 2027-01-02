@@ -1,21 +1,26 @@
-import { useState } from "react";
-import StudentDashboard from "./components/StudentDashboard";
-import Timer from "./components/Time";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
-
-    const [visible, setVisible] = useState(true);
-
     return (
-        <div>
+        <BrowserRouter>
 
-            <button onClick={() => setVisible(prev => !prev)}>
-                Show / Hide Dashboard
-            </button>
+            <nav>
+                <Link to="/">Home</Link> {" | "}
+                <Link to="/login">Login</Link> {" | "}
+                <Link to="/register">Register</Link>
+            </nav>
 
-            {visible && <StudentDashboard />}
-<Timer></Timer>
-        </div>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+            </Routes>
+
+        </BrowserRouter>
     );
 }
 
